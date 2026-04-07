@@ -1,0 +1,499 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root {
+    --pi-accent: #f97316;
+    --pi-accent-dark: #ea6c0a;
+    --pi-accent-light: #fff7ed;
+    --pi-accent-ring: rgba(249, 115, 22, 0.16);
+    --pi-red: #f43f5e;
+    --pi-red-light: #fff1f2;
+    --pi-green: #16a34a;
+    --pi-green-light: #f0fdf4;
+    --pi-amber: #f59e0b;
+    --pi-blue: #2563eb;
+    --pi-blue-light: #eff6ff;
+    --pi-text: #0f172a;
+    --pi-text-2: #475569;
+    --pi-text-3: #94a3b8;
+    --pi-border: #e2e8f0;
+    --pi-border-light: #f1f5f9;
+    --pi-bg: #ffffff;
+    --pi-bg-soft: #f8fafc;
+    --pi-bg-img: #f8fafc;
+    --pi-r-card: 14px;
+    --pi-r-btn: 9px;
+    --pi-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+    --pi-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ── Card Shell ── */
+
+.pi {
+    display: flex;
+    flex-direction: column;
+    background: var(--pi-bg);
+    border-radius: var(--pi-r-card);
+    border: 1px solid var(--pi-border-light);
+    overflow: hidden;
+    width: 100%;
+    max-width: 260px;
+    position: relative;
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 2px 6px rgba(15, 23, 42, 0.04);
+    transition: transform 280ms var(--pi-spring), box-shadow 200ms var(--pi-ease), border-color 160ms var(--pi-ease);
+}
+
+.pi:hover {
+    transform: translateY(-6px) scale(1.015);
+    border-color: #e2e8f0;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1), 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+
+/* Shine sweep */
+
+.pi::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 480ms var(--pi-ease);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.pi:hover::after {
+    transform: translateX(100%);
+}
+
+
+/* ── Image Area ── */
+
+.pi__img-link {
+    display: block;
+    text-decoration: none;
+}
+
+.pi__img-wrap {
+    width: 100%;
+    height: 195px;
+    background: var(--pi-bg-img);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--pi-border-light);
+}
+
+.pi__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    display: block;
+    transition: transform 420ms var(--pi-ease);
+}
+
+.pi:hover .pi__img {
+    transform: scale(1.07);
+}
+
+.pi__img-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--pi-text-3);
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+
+
+/* ── Badge ── */
+
+.pi__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    pointer-events: none;
+    animation: badge-pop 280ms var(--pi-spring) both;
+}
+
+@keyframes badge-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.75) translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.pi__badge--new {
+    background: #dcfce7;
+    color: #14532d;
+    border: 1px solid #bbf7d0;
+}
+
+.pi__badge--hot {
+    background: #ffe4e6;
+    color: #9f1239;
+    border: 1px solid #fecdd3;
+}
+
+.pi__badge--sale {
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fed7aa;
+}
+
+
+/* ── Wishlist ── */
+
+.pi__wish {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    z-index: 3;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--pi-text-3);
+    opacity: 0;
+    transition: opacity 160ms var(--pi-ease), color 160ms var(--pi-ease), background 160ms var(--pi-ease), transform 260ms var(--pi-spring);
+}
+
+.pi:hover .pi__wish,
+.pi__wish--active {
+    opacity: 1;
+}
+
+.pi__wish--active {
+    color: var(--pi-red);
+    background: var(--pi-red-light);
+    border-color: #fecaca;
+}
+
+.pi__wish:hover {
+    transform: scale(1.2);
+    color: var(--pi-red);
+}
+
+.pi__wish:focus-visible {
+    outline: 2px solid var(--pi-accent);
+    opacity: 1;
+}
+
+
+/* ── Body ── */
+
+.pi__body {
+    padding: 12px 14px 8px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+
+/* Category pill */
+
+.pi__cat {
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pi-accent);
+    background: var(--pi-accent-light);
+    border-radius: 999px;
+    display: inline-block;
+    padding: 2px 9px;
+    width: fit-content;
+    border: 1px solid #fed7aa;
+}
+
+
+/* Name */
+
+.pi__name-link {
+    text-decoration: none;
+}
+
+.pi__name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--pi-text);
+    margin: 2px 0 0;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 140ms var(--pi-ease);
+}
+
+.pi__name-link:hover .pi__name {
+    color: var(--pi-accent);
+}
+
+
+/* Description */
+
+.pi__desc {
+    font-size: 0.76rem;
+    color: var(--pi-text-2);
+    line-height: 1.55;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+
+/* ── Stars ── */
+
+.pi__rating {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 1px;
+}
+
+.pi__star--full,
+.pi__star--half {
+    color: var(--pi-amber);
+}
+
+.pi__star--empty {
+    color: #e2e8f0;
+}
+
+.pi__review-count {
+    font-size: 0.7rem;
+    color: var(--pi-text-3);
+    margin-left: 4px;
+}
+
+
+/* ── Price ── */
+
+.pi__price-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 3px;
+}
+
+.pi__price {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--pi-text);
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.pi__old-price {
+    font-size: 0.8rem;
+    color: var(--pi-text-3);
+    text-decoration: line-through;
+    font-weight: 400;
+}
+
+.pi__discount {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--pi-green);
+    background: var(--pi-green-light);
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid #bbf7d0;
+}
+
+
+/* ── Footer ── */
+
+.pi__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--pi-border-light);
+    background: var(--pi-bg-soft);
+}
+
+
+/* View Details */
+
+.pi__view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.76rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--pi-text-2);
+    text-decoration: none;
+    padding: 7px 13px;
+    border-radius: var(--pi-r-btn);
+    border: 1.5px solid var(--pi-border);
+    background: var(--pi-bg);
+    white-space: nowrap;
+    transition: background 140ms var(--pi-ease), color 140ms var(--pi-ease), border-color 140ms var(--pi-ease), transform 220ms var(--pi-spring);
+}
+
+.pi__view-btn:hover {
+    background: var(--pi-bg-soft);
+    color: var(--pi-text);
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+
+/* Add to Cart */
+
+.pi__add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: var(--pi-r-btn);
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    background: var(--pi-accent);
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+    transition: background 140ms var(--pi-ease), transform 240ms var(--pi-spring), box-shadow 140ms var(--pi-ease);
+}
+
+.pi__add-btn:hover {
+    background: var(--pi-accent-dark);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 5px 16px rgba(249, 115, 22, 0.38);
+}
+
+.pi__add-btn:active {
+    transform: scale(0.97);
+}
+
+.pi__add-btn:focus-visible {
+    outline: 2px solid var(--pi-accent);
+    outline-offset: 2px;
+}
+
+
+/* ── Qty Stepper ── */
+
+.pi__qty {
+    display: flex;
+    align-items: center;
+    border-radius: var(--pi-r-btn);
+    border: 2px solid var(--pi-accent);
+    overflow: hidden;
+    background: var(--pi-bg);
+}
+
+.pi__qty-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pi-accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 140ms var(--pi-ease), transform 200ms var(--pi-spring);
+}
+
+.pi__qty-btn:hover {
+    background: var(--pi-accent-dark);
+}
+
+.pi__qty-btn:active {
+    transform: scale(0.88);
+}
+
+.pi__qty-btn:focus-visible {
+    outline: 2px solid var(--pi-accent);
+    outline-offset: 2px;
+}
+
+.pi__qty-val {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--pi-text);
+    min-width: 32px;
+    text-align: center;
+    line-height: 32px;
+    user-select: none;
+    letter-spacing: -0.01em;
+}
+
+
+/* ── Responsive ── */
+
+@media (max-width: 480px) {
+    .pi {
+        max-width: 100%;
+        border-radius: 12px;
+    }
+    .pi__img-wrap {
+        height: 165px;
+    }
+    .pi__price {
+        font-size: 1.05rem;
+    }
+    .pi__footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 7px;
+        padding: 10px 12px;
+    }
+    .pi__view-btn,
+    .pi__add-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 9px;
+    }
+    .pi__qty {
+        width: 100%;
+        justify-content: center;
+    }
+    .pi__qty-btn {
+        width: 44px;
+        height: 36px;
+    }
+    .pi__qty-val {
+        flex: 1;
+        line-height: 36px;
+    }
+}

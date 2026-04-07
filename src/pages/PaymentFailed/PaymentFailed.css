@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+* {
+    box-sizing: border-box;
+}
+
+
+/* ── Page ── */
+
+.pf-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    padding: 24px 20px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/* ── Card ── */
+
+.pf-card {
+    background: #fff;
+    max-width: 440px;
+    width: 100%;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    padding: 48px 36px 40px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    animation: pf-in 320ms cubic-bezier(0.34, 1.45, 0.64, 1) both;
+}
+
+@keyframes pf-in {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+/* ── Icon ── */
+
+.pf-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #fef2f2;
+    border: 2px solid #fecaca;
+    color: #ef4444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    animation: icon-pop 400ms 100ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes icon-pop {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* ── Text ── */
+
+.pf-title {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 10px;
+    letter-spacing: -0.03em;
+}
+
+.pf-sub {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.65;
+    margin: 0 0 24px;
+}
+
+
+/* ── Tips ── */
+
+.pf-tips {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+    text-align: left;
+}
+
+.pf-tip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.83rem;
+    color: #7f1d1d;
+    font-weight: 500;
+}
+
+.pf-tip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ef4444;
+    flex-shrink: 0;
+}
+
+
+/* ── Buttons ── */
+
+.pf-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.pf-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 46px;
+    border-radius: 11px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    transition: all 160ms ease;
+}
+
+.pf-btn--primary {
+    background: #ef4444;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.28);
+}
+
+.pf-btn--primary:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.36);
+}
+
+.pf-btn--secondary {
+    background: #f8fafc;
+    color: #475569;
+    border: 1.5px solid #e2e8f0;
+}
+
+.pf-btn--secondary:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.pf-btn:active {
+    transform: scale(0.97);
+}
+
+
+/* ── Help text ── */
+
+.pf-help {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+.pf-link {
+    color: #f97316;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pf-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ── Mobile ── */
+
+@media (max-width: 480px) {
+    .pf-card {
+        padding: 36px 22px 32px;
+        border-radius: 16px;
+    }
+    .pf-actions {
+        flex-direction: column;
+    }
+    .pf-title {
+        font-size: 1.3rem;
+    }
+}

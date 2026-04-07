@@ -1,0 +1,472 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   REGISTER PAGE — Production-Grade Sign-Up Screen
+   Design: Matches Login frosted-glass aesthetic.
+           Adds password strength meter, live match indicator, rules checklist.
+───────────────────────────────────────────────────────────────────────────── */
+
+
+/* ── Tokens (inherits from Login :root if on same page) ── */
+
+:root {
+    --reg-accent: #2563eb;
+    --reg-accent-dark: #1d4ed8;
+    --reg-accent-light: #eff6ff;
+    --reg-danger: #dc2626;
+    --reg-danger-light: #fef2f2;
+    --reg-success: #16a34a;
+    --reg-text: #111827;
+    --reg-muted: #6b7280;
+    --reg-border: #e5e7eb;
+    --reg-bg-input: #f9fafb;
+    --reg-radius: 14px;
+    --reg-radius-sm: 8px;
+    --reg-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ── Full-screen layout ── */
+
+.reg {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+
+/* Overlay */
+
+.reg__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( 135deg, rgba(15, 23, 42, 0.6) 0%, rgba(30, 58, 138, 0.4) 100%);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+
+/* ── Card ── */
+
+.reg__card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 32px 28px 28px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 12px 40px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+    animation: card-enter 350ms cubic-bezier(0.34, 1.2, 0.64, 1) both;
+}
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ── Header ── */
+
+.reg__header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.reg__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: var(--reg-accent-light);
+    color: var(--reg-accent);
+    border-radius: 14px;
+    margin-bottom: 12px;
+}
+
+.reg__title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--reg-text);
+    margin: 0 0 5px;
+    letter-spacing: -0.02em;
+}
+
+.reg__subtitle {
+    font-size: 0.875rem;
+    color: var(--reg-muted);
+    margin: 0;
+}
+
+
+/* ── Fields ── */
+
+.reg__field {
+    margin-bottom: 14px;
+}
+
+.reg__label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--reg-text);
+    margin-bottom: 6px;
+}
+
+
+/* ── Input ── */
+
+.reg__input {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 0.875rem;
+    color: var(--reg-text);
+    background: var(--reg-bg-input);
+    border: 1.5px solid var(--reg-border);
+    border-radius: var(--reg-radius-sm);
+    outline: none;
+    transition: border-color var(--reg-transition), background var(--reg-transition), box-shadow var(--reg-transition);
+}
+
+.reg__input::placeholder {
+    color: #b0b7c3;
+    font-size: 0.845rem;
+}
+
+.reg__input:hover:not(:disabled) {
+    border-color: #d1d5db;
+    background: #f3f4f6;
+}
+
+.reg__input:focus {
+    border-color: var(--reg-accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.reg__input--error {
+    border-color: var(--reg-danger) !important;
+    background: var(--reg-danger-light) !important;
+}
+
+.reg__input--error:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+
+.reg__input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ── Password wrap + eye toggle ── */
+
+.reg__input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.reg__input-wrap .reg__input {
+    padding-right: 42px;
+}
+
+.reg__eye {
+    position: absolute;
+    right: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    background: transparent;
+    border: none;
+    color: var(--reg-muted);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: color var(--reg-transition);
+    outline-offset: 2px;
+}
+
+.reg__eye:hover {
+    color: var(--reg-accent);
+}
+
+.reg__eye:focus-visible {
+    outline: 2px solid var(--reg-accent);
+}
+
+
+/* ── Inline error message ── */
+
+.reg__error {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 5px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--reg-danger);
+}
+
+.reg__error::before {
+    content: '⚠';
+    font-size: 0.68rem;
+}
+
+
+/* ── Password Strength Meter ── */
+
+.reg__strength {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.reg__strength-bars {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+}
+
+.reg__strength-bar {
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    background: #e5e7eb;
+    transition: background 300ms ease;
+}
+
+.reg__strength-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    min-width: 42px;
+    text-align: right;
+    transition: color 300ms ease;
+}
+
+
+/* ── Password Rules Checklist ── */
+
+.reg__rules {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    background: #f9fafb;
+    border: 1px solid #f0f0f0;
+    border-radius: var(--reg-radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.reg__rule {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.75rem;
+    color: var(--reg-muted);
+    transition: color 200ms ease;
+}
+
+.reg__rule--pass {
+    color: var(--reg-success);
+}
+
+.reg__rule-icon {
+    font-size: 0.7rem;
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+
+/* ── Password match indicator ── */
+
+.reg__match {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.reg__match--ok {
+    color: var(--reg-success);
+}
+
+.reg__match--no {
+    color: var(--reg-danger);
+}
+
+
+/* ── Terms checkbox ── */
+
+.reg__terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--reg-muted);
+    line-height: 1.5;
+    user-select: none;
+}
+
+.reg__terms--error {
+    color: var(--reg-danger);
+}
+
+.reg__checkbox {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    accent-color: var(--reg-accent);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+
+/* ── Buttons ── */
+
+.reg__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: var(--reg-radius-sm);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    margin-top: 16px;
+    outline-offset: 2px;
+    transition: background var(--reg-transition), border-color var(--reg-transition), box-shadow var(--reg-transition), transform var(--reg-transition), opacity var(--reg-transition);
+}
+
+.reg__btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.reg__btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.reg__btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.reg__btn:focus-visible {
+    outline: 2px solid var(--reg-accent);
+}
+
+.reg__btn--primary {
+    background: var(--reg-accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+}
+
+.reg__btn--primary:hover:not(:disabled) {
+    background: var(--reg-accent-dark);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.38);
+}
+
+.reg__btn--ghost {
+    background: transparent;
+    color: var(--reg-muted);
+    border-color: var(--reg-border);
+}
+
+.reg__btn--ghost:hover:not(:disabled) {
+    background: #f9fafb;
+    color: var(--reg-text);
+    border-color: #d1d5db;
+}
+
+
+/* ── Spinner ── */
+
+.reg__spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 600ms linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ── Links ── */
+
+.reg__link {
+    color: var(--reg-accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--reg-transition);
+}
+
+.reg__link:hover {
+    color: var(--reg-accent-dark);
+    text-decoration: underline;
+}
+
+.reg__link--bold {
+    font-weight: 700;
+}
+
+
+/* ── Bottom sign-in ── */
+
+.reg__signin {
+    text-align: center;
+    font-size: 0.8375rem;
+    color: var(--reg-muted);
+    margin: 14px 0 0;
+}
+
+
+/* ── Responsive ── */
+
+@media (max-width: 480px) {
+    .reg__card {
+        padding: 24px 18px 20px;
+        border-radius: 16px;
+    }
+    .reg__title {
+        font-size: 1.2rem;
+    }
+    .reg__btn {
+        height: 42px;
+        font-size: 0.845rem;
+    }
+    .reg__input {
+        font-size: 0.845rem;
+    }
+}
